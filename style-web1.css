@@ -50,7 +50,6 @@ body {
 html {
   scroll-behavior: smooth;
 }
-
 .navbar {
   display: flex;
   align-items: center;
@@ -126,6 +125,17 @@ html {
   box-shadow: #000 0px 5px 10px;
   transform: translateY(0.3rem);
 }
+.orang {
+  position: absolute;
+  bottom: 0;
+  right: -3rem;
+  height: 100vh;
+  width: 100vh;
+  object-fit: contain;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+}
 .zero-section {
   min-height: 100vh;
   display: flex;
@@ -134,12 +144,13 @@ html {
   justify-content: center;
   animation: munculHalus 0.4s ease;
   text-align: center;
+  position: relative;
 }
 .zero-section .content {
   position: relative;
   color: #fff;
   max-width: 700px;
-  z-index: 1;
+  z-index: 2;
   padding: 8rem 2rem;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.08);
@@ -193,7 +204,7 @@ html {
   color: #fff;
   max-width: 700px;
   z-index: 1;
-  padding: 8rem 2rem ;
+  padding: 8rem 2rem;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(16px);
@@ -203,18 +214,16 @@ html {
   background-repeat: repeat-y;
 }
 
-  
-
 .data-section {
-  min-height: 100vh;
+  min-height: 300vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3rem 5% 1rem; 
+  padding: 3rem 5% 1rem;
   animation: munculHalus 0.4s ease;
   text-align: center;
+  flex-direction: column;
 }
-
 
 .data-wrapper {
   display: flex;
@@ -225,7 +234,6 @@ html {
   max-width: 1200px;
   z-index: 1;
 }
-
 
 .data-card {
   position: relative;
@@ -240,20 +248,116 @@ html {
 }
 
 .data-card:hover {
-  transform: translateY(
-    -5px
-  )
+  transform: translateY(-5px);
+}
+.foto-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  justify-content: center;
+  text-align: center;
+  margin-top: 10rem;
+}
+.judul-tumpukan {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  /* Jarak bawah minimal 95px agar kartu pos-3 yang naik -80px tidak menabrak judul */
+  margin-bottom: 6.5rem;
+  padding-bottom: 0.4rem;
 }
 
+.tumpukan-kartu {
+  position: relative;
+  width: 320px;
+  height: 400px;
+  margin: 13rem auto 2rem; /* Ruang atas agar kartu yang naik tidak terpotong */
+  margin: 5rem;
+  z-index: 1;
+}
+
+.kartu-foto {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  background: #071947;
+
+  /* Animasi perpindahan maju/mundur yang halus */
+  transition:
+    transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1),
+    filter 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.kartu-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Memastikan foto memenuhi kartu tanpa gepeng */
+  display: block;
+}
+
+/* Label teks kaca di bagian bawah foto */
+.caption-foto {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  background: rgba(3, 7, 17, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 4;
+}
+
+/* === SUSUNAN TANGGA === */
+
+/* Posisi 1: Paling depan & paling rendah */
+.kartu-foto.pos-1,
+.kartu-foto.pos-11 {
+  z-index: 3;
+  transform: translateY(0) scale(1);
+  filter: brightness(1);
+}
+
+/* Posisi 2: Tengah (naik 40px ke atas & sedikit mengecil) */
+.kartu-foto.pos-2 {
+  z-index: 2;
+  transform: translateY(-40px) scale(0.92);
+  filter: brightness(0.75);
+}
+
+/* Posisi 3: Paling belakang & paling tinggi (naik 80px ke atas & lebih kecil) */
+.kartu-foto.pos-3 {
+  z-index: 1;
+  transform: translateY(-80px) scale(0.84);
+  filter: brightness(0.5);
+}
+
+/* Efek saat kartu belakang disentuh kursor */
+.kartu-foto.pos-2:hover {
+  transform: translateY(-48px) scale(0.94);
+  filter: brightness(0.9);
+}
+
+.kartu-foto.pos-3:hover {
+  transform: translateY(-88px) scale(0.86);
+  filter: brightness(0.7);
+}
 
 .main-card {
   flex: 1.3;
   padding: 3rem 2.5rem;
 }
 .main-card p {
-  
   text-align: justify;
-  
 }
 .side-card {
   flex: 1;
@@ -275,6 +379,38 @@ html {
     max-width: 500px;
     padding: 3.5rem 2rem;
   }
+}
+.extra-section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.extra-section .extra-content {
+  position: relative;
+  color: #fff;
+  max-width: 800px;
+  width: 100%;
+  height: auto;
+  z-index: 1;
+  padding: 5rem 2.5rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.extra-section h2 {
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
 }
 
 .sembunyi {
@@ -326,6 +462,13 @@ html {
     margin: 1.5rem;
     padding: 0.5rem;
     font-size: 1.5rem;
+  }
+  .foto-section {
+    flex-direction: column;
+    margin-top: 5rem;
+  }
+  .orang{
+    display:none;
   }
 }
 @media (max-width: 450px) {
