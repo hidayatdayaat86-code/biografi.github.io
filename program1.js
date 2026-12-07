@@ -11,16 +11,18 @@ document.addEventListener("click", function (event) {
   }
 });
 
-function tampilkanSection(idTujuan) {
+function tampilkanSection(...daftarId) {
   const semuaSection = document.querySelectorAll("section");
   semuaSection.forEach((sec) => {
     sec.classList.add("sembunyi");
   });
 
-  const target = document.getElementById(idTujuan);
-  if (target) {
-    target.classList.remove("sembunyi");
-  }
+  daftarId.forEach((idTujuan) => {
+    const target = document.getElementById(idTujuan);
+    if (target) {
+      target.classList.remove("sembunyi");
+    }
+  });
 }
 
 function tampilkanUtama() {
@@ -28,7 +30,9 @@ function tampilkanUtama() {
   document.getElementById("about").classList.remove("sembunyi");
   document.getElementById("contact").classList.remove("sembunyi");
   document.getElementById("data").classList.add("sembunyi");
-  
+  document.getElementById("bio").classList.add("sembunyi");
+  document.getElementById("pict").classList.add("sembunyi");
+  document.getElementById("extra").classList.add("sembunyi");
 }
 //kontainer kartu
 function pilihKartu(kartuDiklik) {
@@ -51,14 +55,13 @@ function pilihKartu(kartuDiklik) {
   }
 }
 
-
 function geserKartu(indexDepan) {
   const semuaKartu = Array.from(document.querySelectorAll(".kartu-foto"));
   const total = semuaKartu.length;
 
   semuaKartu.forEach((kartu, i) => {
     kartu.classList.remove("pos-1", "pos-2", "pos-3");
-    
+
     // Hitung urutan posisi tangga baru untuk setiap kartu
     const urutan = (i - indexDepan + total) % total;
     kartu.classList.add(`pos-${urutan + 1}`);
